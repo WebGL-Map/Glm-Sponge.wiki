@@ -20,7 +20,72 @@ Init Command.
   }
 }
 ```
-```json
+```javascript
+{
+  "error": "Internal error"
+}
+```
+
+SetClientUUid
+```javascript
+{
+  "error": "Incomplete request"
+}
+```
+```javascript
+{
+  "cmd": "kick",
+  "data": {
+    "message": "Invalid map id specified."
+  }
+}
+```
+
+GetServers
+```javascript
+{
+  "cmd": "getServers",
+  "data": {
+    "commandInterval": 1000, // <long> time in milliseconds before this command should be allowed to be run again.
+    "servers": ["<ip/url>:<port>"], // <string[]> the list of server to network together.
+  }
+}
+```
+```javascript
+{
+  "error": "Internal error"
+}
+```
+
+GetWorlds
+```javascript
+{
+  "cmd": "getWorlds",
+  "data": {
+    "commandInterval": 30000, // <long> time in milliseconds before this command should be allowed to be run again.
+    "worlds": [
+      {
+        "id": "7e196618-58e5-43da-a2e1-9a317990fc6f", // <string> the unique identifier of this biome.
+        "name": "Sponge Default", // <string> the human-readable name of this biome.
+        "spawnPoint": {
+          "x": -204,
+          "y": 64,
+          "z": 35,
+        }, 
+        "worldBorder": {
+          "center:" {
+            "x": -204,
+            "y": 64,
+            "z": 35,
+          },
+          "diameter": 60000000
+        }
+      }
+    ]
+  }
+}
+```
+```javascript
 {
   "error": "Internal error"
 }
