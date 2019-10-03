@@ -90,3 +90,60 @@ GetWorlds
   "error": "Internal error"
 }
 ```
+
+GetPlayers
+```javascript
+{
+  "cmd": "getPlayers",
+  "data": {
+    "commandInterval": 30000, // <long> time in milliseconds before this command should be allowed to be run again.
+    "worldId": "7e196618-58e5-43da-a2e1-9a317990fc6f",
+    "players": [
+      {
+        "id": "ae188578-58e5-43da-a2e1-9a317990fc6f", // <string> the unique identifier of this biome.
+        "name": "agent6262", // <string> the human-readable name of this biome.
+        "position": {
+          "x": -204,
+          "y": 64,
+          "z": 35,
+        }
+      }
+    ]
+  }
+}
+```
+```javascript
+{
+  "error": "Internal error | Unknown world | Incomplete request"
+}
+```
+
+GetChunksForPosition
+```javascript
+{
+  "cmd": "getChunkForPosition",
+  "data": {
+    "commandInterval": 30000, // <long> time in milliseconds before this command should be allowed to be run again.
+    "worldId": "7e196618-58e5-43da-a2e1-9a317990fc6f",
+    "chunkType": "two_dimensional_gzip",
+    "chunks": [
+      {
+        "chunkData": "ae188578-58e5-43da-a2e1-9a317990fc6f", // <string> the unique identifier of this biome.
+        "chunkBiomeData": "agent6262", // <string> the human-readable name of this biome.
+        "chunkIndexData": "agent6262", // <string> the human-readable name of this biome.
+        "generationTime": "agent6262", // <string> the human-readable name of this biome.
+        "position": {
+          "x": -2,
+          "y": 0,
+          "z": 1,
+        }
+      }
+    ]
+  }
+}
+```
+```javascript
+{
+  "error": "Invalid world | Incomplete request | Illegal Argument 'chunkType'"
+}
+```
